@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>k6 Report — spike_high</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f5f7; color: #172b4d; padding: 24px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.6rem; margin-bottom: 4px; }
+    .subtitle { color: #5e6c84; font-size: 0.9rem; margin-bottom: 24px; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); padding: 20px; margin-bottom: 20px; }
+    h2 { font-size: 1.15rem; margin-bottom: 12px; color: #0747a6; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #dfe1e6; font-size: 0.9rem; }
+    th { background: #f4f5f7; font-weight: 600; color: #344563; }
+    td.label { font-weight: 500; width: 50%; }
+    td.value { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; text-align: right; }
+    .metric-block { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #ebecf0; }
+    .metric-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .metric-block h3 { font-size: 0.95rem; margin-bottom: 6px; color: #172b4d; }
+    .type { font-weight: 400; color: #5e6c84; font-size: 0.8rem; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; background: #dfe1e6; }
+    .badge.pass { background: #e3fcef; color: #006644; }
+    .badge.fail { background: #ffebe6; color: #bf2600; }
+    .meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .meta-item { background: #f4f5f7; border-radius: 6px; padding: 8px 14px; font-size: 0.85rem; }
+    .meta-item strong { display: block; font-size: 1.1rem; color: #172b4d; }
+    .meta-item span { color: #5e6c84; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>k6 Load Test Report — spike_high</h1>
+    <p class="subtitle">Generated: 2026-07-28T05-35-28.780Z</p>
+
+    <div class="meta">
+      <div class="meta-item"><strong>149.5s</strong><span>Run Duration</span></div>
+      <div class="meta-item"><strong>500</strong><span>Max VUs</span></div>
+      <div class="meta-item"><strong>549</strong><span>Iterations</span></div>
+      <div class="meta-item"><strong>6996</strong><span>HTTP Requests</span></div>
+      <div class="meta-item"><strong>1.6%</strong><span>Failure Rate</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Summary Metrics</h2>
+      <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Max VUs</td><td class="value">500</td></tr>
+          <tr><td class="label">Iterations</td><td class="value">549</td></tr>
+          <tr><td class="label">Total HTTP Requests</td><td class="value">6996</td></tr>
+          <tr><td class="label">Avg Duration</td><td class="value">4.34s</td></tr>
+          <tr><td class="label">p(95) Duration</td><td class="value">16.85s</td></tr>
+          <tr><td class="label">Max Duration</td><td class="value">60.02s</td></tr>
+          <tr><td class="label">Failure Rate</td><td class="value">0.02</td></tr>
+          <tr><td class="label">Checks Passed</td><td class="value">6877</td></tr>
+          <tr><td class="label">Checks Failed</td><td class="value">155</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>All Metrics — Detailed View</h2>
+
+        <div class="metric-block">
+          <h3>checks <span class="type">(rate)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">rate</td><td class="value">0.98</td></tr>
+<tr><td class="label">passes</td><td class="value">6877</td></tr>
+<tr><td class="label">fails</td><td class="value">155</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>data_received <span class="type">(counter)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">count</td><td class="value">660346331</td></tr>
+<tr><td class="label">rate</td><td class="value">4418202.64</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>data_sent <span class="type">(counter)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">count</td><td class="value">5826377</td></tr>
+<tr><td class="label">rate</td><td class="value">38982.75</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>group_duration <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">max</td><td class="value">86823.20</td></tr>
+<tr><td class="label">p(90)</td><td class="value">16167.27</td></tr>
+<tr><td class="label">p(95)</td><td class="value">31138.49</td></tr>
+<tr><td class="label">avg</td><td class="value">7558.11</td></tr>
+<tr><td class="label">min</td><td class="value">1073.78</td></tr>
+<tr><td class="label">med</td><td class="value">3948.98</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_blocked <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">avg</td><td class="value">139.64</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">0</td></tr>
+<tr><td class="label">max</td><td class="value">23911.64</td></tr>
+<tr><td class="label">p(90)</td><td class="value">0</td></tr>
+<tr><td class="label">p(95)</td><td class="value">94.83</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_connecting <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">avg</td><td class="value">54.47</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">0</td></tr>
+<tr><td class="label">max</td><td class="value">15068.28</td></tr>
+<tr><td class="label">p(90)</td><td class="value">0</td></tr>
+<tr><td class="label">p(95)</td><td class="value">9.17</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_duration <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">avg</td><td class="value">4343.78</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">1761.80</td></tr>
+<tr><td class="label">max</td><td class="value">60016.88</td></tr>
+<tr><td class="label">p(90)</td><td class="value">9112.72</td></tr>
+<tr><td class="label">p(95)</td><td class="value">16847.65</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_duration{expected_response:true} <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">med</td><td class="value">1746.42</td></tr>
+<tr><td class="label">max</td><td class="value">59585.80</td></tr>
+<tr><td class="label">p(90)</td><td class="value">8543.87</td></tr>
+<tr><td class="label">p(95)</td><td class="value">14985.10</td></tr>
+<tr><td class="label">avg</td><td class="value">3816.38</td></tr>
+<tr><td class="label">min</td><td class="value">72.87</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_failed <span class="type">(rate)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">rate</td><td class="value">0.02</td></tr>
+<tr><td class="label">passes</td><td class="value">115</td></tr>
+<tr><td class="label">fails</td><td class="value">6881</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_receiving <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">p(95)</td><td class="value">15128.35</td></tr>
+<tr><td class="label">avg</td><td class="value">3582.34</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">1095.03</td></tr>
+<tr><td class="label">max</td><td class="value">59796.40</td></tr>
+<tr><td class="label">p(90)</td><td class="value">7891.92</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_sending <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">max</td><td class="value">104.05</td></tr>
+<tr><td class="label">p(90)</td><td class="value">0.50</td></tr>
+<tr><td class="label">p(95)</td><td class="value">0.53</td></tr>
+<tr><td class="label">avg</td><td class="value">0.14</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">0</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_tls_handshaking <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">avg</td><td class="value">91.17</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">0</td></tr>
+<tr><td class="label">max</td><td class="value">22889.55</td></tr>
+<tr><td class="label">p(90)</td><td class="value">0</td></tr>
+<tr><td class="label">p(95)</td><td class="value">55.46</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_req_waiting <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">max</td><td class="value">60002.36</td></tr>
+<tr><td class="label">p(90)</td><td class="value">1085.99</td></tr>
+<tr><td class="label">p(95)</td><td class="value">1697.03</td></tr>
+<tr><td class="label">avg</td><td class="value">761.30</td></tr>
+<tr><td class="label">min</td><td class="value">0</td></tr>
+<tr><td class="label">med</td><td class="value">375.26</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>http_reqs <span class="type">(counter)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">count</td><td class="value">6996</td></tr>
+<tr><td class="label">rate</td><td class="value">46.81</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>iteration_duration <span class="type">(trend)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">p(95)</td><td class="value">95241.24</td></tr>
+<tr><td class="label">avg</td><td class="value">52297.18</td></tr>
+<tr><td class="label">min</td><td class="value">11118.56</td></tr>
+<tr><td class="label">med</td><td class="value">48828.76</td></tr>
+<tr><td class="label">max</td><td class="value">124701.15</td></tr>
+<tr><td class="label">p(90)</td><td class="value">83948.52</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>iterations <span class="type">(counter)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">count</td><td class="value">549</td></tr>
+<tr><td class="label">rate</td><td class="value">3.67</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>vus <span class="type">(gauge)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">min</td><td class="value">1</td></tr>
+<tr><td class="label">max</td><td class="value">500</td></tr>
+<tr><td class="label">value</td><td class="value">3</td></tr>
+          </tbody>
+          </table>
+        </div>
+        <div class="metric-block">
+          <h3>vus_max <span class="type">(gauge)</span></h3>
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+<tr><td class="label">value</td><td class="value">500</td></tr>
+<tr><td class="label">min</td><td class="value">500</td></tr>
+<tr><td class="label">max</td><td class="value">500</td></tr>
+          </tbody>
+          </table>
+        </div>
+    </div>
+  </div>
+</body>
+</html>

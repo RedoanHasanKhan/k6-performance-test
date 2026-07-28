@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickaboo k6 Performance Test Report</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 40px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .status-banner {
+            background: #fee2e2;
+            border-left: 6px solid #dc2626;
+            padding: 18px 24px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .status-banner .status-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #dc2626;
+        }
+
+        .status-banner .status-sub {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge-pass {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .badge-fail {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        canvas {
+            max-height: 280px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Pickaboo Website Performance Test Report</h1>
+        <div class="subtitle">Generated from k6 Performance Test &middot; 7/27/2026, 4:57:04 PM</div>
+
+        <div class="status-banner">
+            <div>
+                <div class="status-text">Overall Result: FAILED</div>
+                <div class="status-sub">1741 total requests &middot; 0.34% failed &middot; Duration: N/As &middot; Max VUs: 75</div>
+            </div>
+        </div>
+
+        <div class="cards-row">
+            <div class="stat-card">
+                <div class="value">1741</div>
+                <div class="label">Total Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" style="color:#dc2626">6</div>
+                <div class="label">Failed Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">19591.79 ms</div>
+                <div class="label">P95 Response Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="value">5187.05 ms</div>
+                <div class="label">Avg Response Time</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Response Time Breakdown</h2>
+            <div class="charts-row">
+                <div>
+                    <canvas id="durationChart"></canvas>
+                </div>
+                <div>
+                    <canvas id="passFailChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Test Summary</h2>
+            <table>
+                <tr><th>Metric</th><th>Value</th></tr>
+                <tr><td>Total HTTP Requests</td><td>1741</td></tr>
+                <tr><td>Failed Requests</td><td>6 (0.34%)</td></tr>
+                <tr><td>Average Response Time</td><td>5187.05 ms</td></tr>
+                <tr><td>Minimum Response Time</td><td>0.82 ms</td></tr>
+                <tr><td>Median Response Time</td><td>68.31 ms</td></tr>
+                <tr><td>Maximum Response Time</td><td>59992.74 ms</td></tr>
+                <tr><td>P90 Response Time</td><td>15270.15 ms</td></tr>
+                <tr><td>P95 Response Time</td><td>19591.79 ms</td></tr>
+                <tr><td>Data Received</td><td>176.94 MB</td></tr>
+                <tr><td>Data Sent</td><td>890.47 KB</td></tr>
+                <tr><td>Test Duration</td><td>N/A s</td></tr>
+                <tr><td>Max Virtual Users</td><td>75</td></tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Threshold Status</h2>
+            <table>
+                <tr><th>Threshold</th><th>Condition</th><th>Status</th></tr>
+                
+                <tr>
+                    <td>http_req_duration</td>
+                    <td>p(95)<8000</td>
+                    <td><span class="badge badge-fail">FAIL</span></td>
+                </tr>
+                
+                <tr>
+                    <td>http_req_failed</td>
+                    <td>rate<0.10</td>
+                    <td><span class="badge badge-fail">FAIL</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // Response Time Bar Chart
+        new Chart(document.getElementById('durationChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Min', 'Median', 'Avg', 'P90', 'P95', 'Max'],
+                datasets: [{
+                    label: 'Response Time (ms)',
+                    data: [0.82, 68.31, 5187.05, 15270.15, 19591.79, 59992.74],
+                    backgroundColor: ['#93c5fd', '#60a5fa', '#3b82f6', '#f59e0b', '#f97316', '#dc2626'],
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'ms' } } }
+            }
+        });
+
+        // Pass/Fail Pie Chart
+        new Chart(document.getElementById('passFailChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Passed', 'Failed'],
+                datasets: [{
+                    data: [1735, 6],
+                    backgroundColor: ['#16a34a', '#dc2626'],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    </script>
+
+</body>
+</html>

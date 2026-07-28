@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pickaboo k6 Performance Test Report</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .metric-section {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Pickaboo Website Performance Test Report</h1>
+
+    <div class="subtitle">
+        Generated from k6 Performance Test
+    </div>
+
+    <div class="summary">
+
+        <h2>Test Summary</h2>
+
+        <table>
+
+            <tr>
+                <th>Metric</th>
+                <th>Value</th>
+            </tr>
+
+            <tr>
+                <td>Total HTTP Requests</td>
+                <td>284</td>
+            </tr>
+
+            <tr>
+                <td>Failed Requests</td>
+                <td>5</td>
+            </tr>
+
+            <tr>
+                <td>Average Response Time</td>
+                <td>6893.54 ms</td>
+            </tr>
+
+            <tr>
+                <td>Minimum Response Time</td>
+                <td>1.15 ms</td>
+            </tr>
+
+            <tr>
+                <td>Median Response Time</td>
+                <td>40.88 ms</td>
+            </tr>
+
+            <tr>
+                <td>Maximum Response Time</td>
+                <td>59992.79 ms</td>
+            </tr>
+
+            <tr>
+                <td>P90 Response Time</td>
+                <td>19350.28 ms</td>
+            </tr>
+
+            <tr>
+                <td>P95 Response Time</td>
+                <td>26898.01 ms</td>
+            </tr>
+
+            <tr>
+                <td>Data Received</td>
+                <td>28143907 bytes</td>
+            </tr>
+
+            <tr>
+                <td>Data Sent</td>
+                <td>130630 bytes</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="metric-section">
+
+        <h2>Performance Status</h2>
+
+        <table>
+
+            <tr>
+                <th>Metric</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>HTTP Request Success</td>
+                <td class="pass">PASS</td>
+            </tr>
+
+            <tr>
+                <td>Performance Test Execution</td>
+                <td class="pass">COMPLETED</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

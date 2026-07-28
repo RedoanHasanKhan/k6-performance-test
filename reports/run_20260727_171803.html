@@ -1,0 +1,1155 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+Othoba Load Test Report
+</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family:
+        'Segoe UI',
+        Arial,
+        sans-serif;
+
+    margin: 0;
+
+    padding: 40px;
+
+    background: #f1f5f9;
+
+    color: #1e293b;
+
+}
+
+.container {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+}
+
+/* HEADER */
+
+.header {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #334155
+        );
+
+    color: white;
+
+    padding: 30px;
+
+    border-radius: 14px;
+
+    margin-bottom: 25px;
+
+}
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 30px;
+
+}
+
+.header p {
+
+    margin:
+        8px 0 0;
+
+    color: #cbd5e1;
+
+}
+
+/* TEST TYPE */
+
+.test-type {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding:
+        8px 18px;
+
+    border-radius: 20px;
+
+    background: #2563eb;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+}
+
+/* STATUS */
+
+.status-banner {
+
+    background:
+        #fee2e2;
+
+    border-left:
+        6px solid
+        #dc2626;
+
+    padding:
+        20px 25px;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+}
+
+.status-text {
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color:
+        #dc2626;
+
+}
+
+.status-sub {
+
+    margin-top: 5px;
+
+    color: #475569;
+
+}
+
+/* CARDS */
+
+.cards-row {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 25px;
+
+}
+
+.stat-card {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 2px 5px
+        rgba(0,0,0,0.08);
+
+    text-align: center;
+
+}
+
+.stat-card .value {
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+.stat-card .label {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+    margin-top: 6px;
+
+    text-transform: uppercase;
+
+}
+
+/* CARD */
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 2px 5px
+        rgba(0,0,0,0.08);
+
+    margin-bottom: 25px;
+
+}
+
+.card h2 {
+
+    margin-top: 0;
+
+    border-bottom:
+        1px solid
+        #e2e8f0;
+
+    padding-bottom: 12px;
+
+}
+
+/* GRID */
+
+.info-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+.info-item {
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+
+}
+
+.info-label {
+
+    font-size: 12px;
+
+    color: #64748b;
+
+}
+
+.info-value {
+
+    margin-top: 5px;
+
+    font-weight: 600;
+
+}
+
+/* CHART */
+
+.charts-row {
+
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr;
+
+    gap: 20px;
+
+}
+
+canvas {
+
+    max-height: 300px;
+
+}
+
+/* TABLE */
+
+table {
+
+    width: 100%;
+
+    border-collapse:
+        collapse;
+
+}
+
+th,
+td {
+
+    padding: 12px;
+
+    border-bottom:
+        1px solid
+        #e2e8f0;
+
+    text-align: left;
+
+}
+
+th {
+
+    background: #f8fafc;
+
+}
+
+/* BADGES */
+
+.badge {
+
+    display: inline-block;
+
+    padding:
+        4px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.badge-pass {
+
+    background:
+        #dcfce7;
+
+    color:
+        #16a34a;
+
+}
+
+.badge-fail {
+
+    background:
+        #fee2e2;
+
+    color:
+        #dc2626;
+
+}
+
+/* FOOTER */
+
+.footer {
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    padding: 20px;
+
+}
+
+/* RESPONSIVE */
+
+@media (
+    max-width: 800px
+) {
+
+    .cards-row {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .charts-row {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .info-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>
+Othoba Website Performance Test Report
+</h1>
+
+<p>
+Professional k6 Performance Testing Report
+</p>
+
+<div class="test-type">
+
+Load Test
+
+</div>
+
+</div>
+
+<!-- STATUS -->
+
+<div class="status-banner">
+
+<div class="status-text">
+
+Overall Result:
+FAILED
+
+</div>
+
+<div class="status-sub">
+
+Validates Othoba website performance under expected concurrent user load.
+
+</div>
+
+</div>
+
+<!-- KEY METRICS -->
+
+<div class="cards-row">
+
+<div class="stat-card">
+
+<div class="value">
+
+6372
+
+</div>
+
+<div class="label">
+
+Total Requests
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div
+class="value"
+style="color:#16a34a"
+>
+
+0
+
+</div>
+
+<div class="label">
+
+Failed Requests
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="value">
+
+1954.13 ms
+
+</div>
+
+<div class="label">
+
+P95 Response Time
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="value">
+
+28.09
+
+</div>
+
+<div class="label">
+
+Requests / Second
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TEST INFORMATION -->
+
+<div class="card">
+
+<h2>
+Test Information
+</h2>
+
+<div class="info-grid">
+
+<div class="info-item">
+
+<div class="info-label">
+Application
+</div>
+
+<div class="info-value">
+Othoba Website
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+Test Type
+</div>
+
+<div class="info-value">
+Load Test
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+Run ID
+</div>
+
+<div class="info-value">
+run_20260727_171803
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+Generated At
+</div>
+
+<div class="info-value">
+7/27/2026, 5:21:50 PM
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+Test Duration
+</div>
+
+<div class="info-value">
+N/A seconds
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+Maximum Virtual Users
+</div>
+
+<div class="info-value">
+75
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+Iterations
+</div>
+
+<div class="info-value">
+531
+</div>
+
+</div>
+
+
+<div class="info-item">
+
+<div class="info-label">
+HTTP Failure Rate
+</div>
+
+<div class="info-value">
+0.00%
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TEST PURPOSE -->
+
+<div class="card">
+
+<h2>
+Test Objective
+</h2>
+
+<p>
+
+To verify that the Othoba website can handle expected normal traffic with acceptable response time, throughput, and error rate.
+
+</p>
+
+</div>
+
+
+<!-- RESPONSE TIME -->
+
+<div class="card">
+
+<h2>
+Response Time Analysis
+</h2>
+
+<div class="charts-row">
+
+<div>
+
+<canvas
+id="durationChart">
+</canvas>
+
+</div>
+
+<div>
+
+<canvas
+id="passFailChart">
+</canvas>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PERFORMANCE SUMMARY -->
+
+<div class="card">
+
+<h2>
+Performance Metrics
+</h2>
+
+<table>
+
+<tr>
+
+<th>
+Metric
+</th>
+
+<th>
+Value
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+Average Response Time
+</td>
+
+<td>
+482.56 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Minimum Response Time
+</td>
+
+<td>
+0.95 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Median Response Time
+</td>
+
+<td>
+235.46 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+P90 Response Time
+</td>
+
+<td>
+1461.27 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+P95 Response Time
+</td>
+
+<td>
+1954.13 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+P99 Response Time
+</td>
+
+<td>
+0.00 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Maximum Response Time
+</td>
+
+<td>
+4596.39 ms
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+HTTP Request Rate
+</td>
+
+<td>
+28.09 requests/sec
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Iteration Rate
+</td>
+
+<td>
+2.34 iterations/sec
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Data Received
+</td>
+
+<td>
+686.13 MB
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+Data Sent
+</td>
+
+<td>
+2899.49 KB
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- THRESHOLDS -->
+
+<div class="card">
+
+<h2>
+Threshold Validation
+</h2>
+
+<table>
+
+<tr>
+
+<th>
+Metric
+</th>
+
+<th>
+Condition
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+
+
+<tr>
+
+<td>
+http_req_duration
+</td>
+
+<td>
+p(95)<8000
+</td>
+
+<td>
+
+<span
+class="badge
+badge-fail"
+>
+
+FAIL
+
+</span>
+
+</td>
+
+</tr>
+
+
+
+
+
+
+<tr>
+
+<td>
+http_req_failed
+</td>
+
+<td>
+rate<0.10
+</td>
+
+<td>
+
+<span
+class="badge
+badge-fail"
+>
+
+FAIL
+
+</span>
+
+</td>
+
+</tr>
+
+
+
+</table>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+Othoba Website Performance Testing |
+
+Test Type:
+Load Test |
+
+Generated by k6
+
+</div>
+
+</div>
+
+
+<script>
+
+// ============================================================
+// RESPONSE TIME CHART
+// ============================================================
+
+new Chart(
+
+document.getElementById(
+    'durationChart'
+),
+
+{
+
+type: 'bar',
+
+data: {
+
+labels: [
+
+'Min',
+
+'Median',
+
+'Average',
+
+'P90',
+
+'P95',
+
+'P99',
+
+'Max'
+
+],
+
+datasets: [
+
+{
+
+label:
+'Response Time (ms)',
+
+data: [
+
+0.95,
+
+235.46,
+
+482.56,
+
+1461.27,
+
+1954.13,
+
+0.00,
+
+4596.39
+
+],
+
+backgroundColor: [
+
+'#93c5fd',
+
+'#60a5fa',
+
+'#3b82f6',
+
+'#f59e0b',
+
+'#f97316',
+
+'#ef4444',
+
+'#991b1b'
+
+],
+
+borderRadius: 6
+
+}
+
+]
+
+},
+
+options: {
+
+responsive: true,
+
+plugins: {
+
+legend: {
+
+display: false
+
+}
+
+},
+
+scales: {
+
+y: {
+
+beginAtZero: true,
+
+title: {
+
+display: true,
+
+text: 'Milliseconds'
+
+}
+
+}
+
+}
+
+}
+
+}
+
+);
+
+
+// ============================================================
+// PASS FAIL CHART
+// ============================================================
+
+new Chart(
+
+document.getElementById(
+    'passFailChart'
+),
+
+{
+
+type: 'doughnut',
+
+data: {
+
+labels: [
+
+'Passed',
+
+'Failed'
+
+],
+
+datasets: [
+
+{
+
+data: [
+
+6372,
+
+0
+
+],
+
+backgroundColor: [
+
+'#16a34a',
+
+'#dc2626'
+
+]
+
+}
+
+]
+
+},
+
+options: {
+
+responsive: true,
+
+plugins: {
+
+legend: {
+
+position:
+'bottom'
+
+}
+
+}
+
+}
+
+}
+
+);
+
+</script>
+
+</body>
+
+</html>

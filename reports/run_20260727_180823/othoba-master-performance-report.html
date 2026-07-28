@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Othoba Website - Performance Test Report</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fa;
+    color: #172033;
+}
+
+.container { max-width: 1400px; margin: auto; }
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #172033, #263854);
+    color: white;
+    padding: 45px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+.header::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+}
+.header h1 { margin: 0 0 10px; font-size: 34px; }
+.header p { margin: 8px 0; color: #d7e2f0; font-size: 16px; }
+
+/* OVERALL RESULT */
+.overall {
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    background: #ffe1e1;
+    border-left: 6px solid #dc2626;
+}
+.overall h2 { margin: 0 0 10px; color: #dc2626; }
+.overall p { margin: 4px 0; }
+
+.progress-track {
+    margin-top: 16px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 10px;
+    height: 14px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #dc2626;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* SUMMARY */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    text-align: center;
+}
+.summary-card strong { display: block; font-size: 30px; margin-bottom: 8px; }
+.summary-card span { color: #64748b; }
+
+/* TEST CARD */
+.test-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+.test-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+.test-card-header h2 { margin: 0 0 5px; }
+.test-card-header small { color: #94a3b8; }
+.description { color: #64748b; margin-bottom: 25px; }
+
+/* STATUS BADGE */
+.status { padding: 8px 18px; border-radius: 20px; font-weight: bold; font-size: 13px; white-space: nowrap; }
+.status.pass { background: #dcfce7; color: #15803d; }
+.status.fail { background: #fee2e2; color: #dc2626; }
+.status.not-run { background: #e5e7eb; color: #64748b; }
+
+/* METRICS */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+.metric {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+.metric-warn { background: #fff7ed; }
+.metric-warn strong { color: #c2410c; }
+.metric span { display: block; color: #64748b; font-size: 13px; margin-bottom: 10px; }
+.metric strong { font-size: 20px; }
+.metric strong small { font-size: 12px; font-weight: normal; color: #94a3b8; }
+
+/* THRESHOLD BREACH BOX */
+.breach-box {
+    margin-top: 20px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: #9f1239;
+}
+.breach-box ul { margin: 8px 0 0; padding-left: 20px; }
+.breach-box li { margin-bottom: 4px; font-size: 14px; }
+
+/* FOOTER */
+.footer { text-align: center; margin-top: 40px; color: #64748b; font-size: 13px; }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* PRINT */
+@media print {
+    body { background: white; padding: 0; }
+    .test-card, .summary-card { box-shadow: none; border: 1px solid #e5e7eb; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Othoba Website Performance Test Report</h1>
+        <p>Professional k6 Performance Testing Report</p>
+        <p>Test Suite: Load | Stress | Spike | Soak</p>
+        <p>Generated: 7/27/2026, 6:21:26 PM</p>
+    </div>
+
+    <div class="overall">
+        <h2>Overall Result: FAILED</h2>
+        <p>0 of 4 performance tests passed successfully.</p>
+        <p>4 of 4 performance tests completed.</p>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+    <div class="summary-grid">
+        <div class="summary-card">
+            <strong>4/4</strong>
+            <span>Tests Completed</span>
+        </div>
+        <div class="summary-card">
+            <strong>0</strong>
+            <span>Tests Passed</span>
+        </div>
+        <div class="summary-card">
+            <strong>4</strong>
+            <span>Tests Failed</span>
+        </div>
+        <div class="summary-card">
+            <strong>15,648</strong>
+            <span>Total Requests</span>
+        </div>
+    </div>
+
+    
+    <div class="test-card">
+        <div class="test-card-header">
+            <div>
+                <h2>Load Test</h2>
+                <small>reports/run_20260727_180823/load.json</small>
+            </div>
+            <span class="status fail">FAILED</span>
+        </div>
+
+        <p class="description">Validates system performance under expected concurrent user load.</p>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Total Requests</span>
+                <strong>1,536</strong>
+            </div>
+            <div class="metric metric-warn">
+                <span>Failed Requests</span>
+                <strong>1,536 <small>(100.00%)</small></strong>
+            </div>
+            <div class="metric">
+                <span>Avg Response</span>
+                <strong>332.70 ms</strong>
+            </div>
+            <div class="metric">
+                <span>P95 Response</span>
+                <strong>1557.92 ms</strong>
+            </div>
+            <div class="metric">
+                <span>Requests / Second</span>
+                <strong>6.24</strong>
+            </div>
+        </div>
+
+        <div class="breach-box">
+                <strong>Why it failed:</strong>
+                <ul>
+                    <li>http_req_duration: p(95)<3000</li><li>http_req_failed: rate<0.05</li>
+                </ul>
+           </div>
+    </div>
+    
+    <div class="test-card">
+        <div class="test-card-header">
+            <div>
+                <h2>Stress Test</h2>
+                <small>reports/run_20260727_180823/stress.json</small>
+            </div>
+            <span class="status fail">FAILED</span>
+        </div>
+
+        <p class="description">Evaluates system behaviour when load is gradually increased beyond normal capacity.</p>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Total Requests</span>
+                <strong>6,588</strong>
+            </div>
+            <div class="metric metric-warn">
+                <span>Failed Requests</span>
+                <strong>6,588 <small>(100.00%)</small></strong>
+            </div>
+            <div class="metric">
+                <span>Avg Response</span>
+                <strong>418.13 ms</strong>
+            </div>
+            <div class="metric">
+                <span>P95 Response</span>
+                <strong>1875.27 ms</strong>
+            </div>
+            <div class="metric">
+                <span>Requests / Second</span>
+                <strong>29.33</strong>
+            </div>
+        </div>
+
+        <div class="breach-box">
+                <strong>Why it failed:</strong>
+                <ul>
+                    <li>http_req_duration: p(95)<8000</li><li>http_req_failed: rate<0.10</li>
+                </ul>
+           </div>
+    </div>
+    
+    <div class="test-card">
+        <div class="test-card-header">
+            <div>
+                <h2>Spike Test</h2>
+                <small>reports/run_20260727_180823/spike.json</small>
+            </div>
+            <span class="status fail">FAILED</span>
+        </div>
+
+        <p class="description">Validates system response to sudden and extreme increases in traffic.</p>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Total Requests</span>
+                <strong>4,368</strong>
+            </div>
+            <div class="metric metric-warn">
+                <span>Failed Requests</span>
+                <strong>4,368 <small>(100.00%)</small></strong>
+            </div>
+            <div class="metric">
+                <span>Avg Response</span>
+                <strong>789.81 ms</strong>
+            </div>
+            <div class="metric">
+                <span>P95 Response</span>
+                <strong>3271.87 ms</strong>
+            </div>
+            <div class="metric">
+                <span>Requests / Second</span>
+                <strong>32.26</strong>
+            </div>
+        </div>
+
+        <div class="breach-box">
+                <strong>Why it failed:</strong>
+                <ul>
+                    <li>http_req_duration: p(95)<10000</li><li>http_req_failed: rate<0.15</li>
+                </ul>
+           </div>
+    </div>
+    
+    <div class="test-card">
+        <div class="test-card-header">
+            <div>
+                <h2>Soak Test</h2>
+                <small>reports/run_20260727_180823/soak.json</small>
+            </div>
+            <span class="status fail">FAILED</span>
+        </div>
+
+        <p class="description">Evaluates system stability and performance over an extended period.</p>
+
+        <div class="metrics">
+            <div class="metric">
+                <span>Total Requests</span>
+                <strong>3,156</strong>
+            </div>
+            <div class="metric metric-warn">
+                <span>Failed Requests</span>
+                <strong>3,156 <small>(100.00%)</small></strong>
+            </div>
+            <div class="metric">
+                <span>Avg Response</span>
+                <strong>317.49 ms</strong>
+            </div>
+            <div class="metric">
+                <span>P95 Response</span>
+                <strong>1638.32 ms</strong>
+            </div>
+            <div class="metric">
+                <span>Requests / Second</span>
+                <strong>18.20</strong>
+            </div>
+        </div>
+
+        <div class="breach-box">
+                <strong>Why it failed:</strong>
+                <ul>
+                    <li>http_req_failed: rate<0.05</li><li>http_req_duration: p(95)<5000</li>
+                </ul>
+           </div>
+    </div>
+    
+
+    <div class="footer">
+        Othoba Website | k6 Performance Testing | Load | Stress | Spike | Soak
+    </div>
+
+</div>
+</body>
+</html>

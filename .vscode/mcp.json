@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "k6-mcp-server": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "E:\\k6-mcp-server",
+        "run",
+        "python",
+        "main.py"
+      ]
+    }
+  }
+}

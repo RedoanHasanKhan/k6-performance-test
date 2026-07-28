@@ -1,0 +1,577 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+Othoba Website Performance Test Report
+</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #172033;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* Header */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        #172033,
+        #263854
+    );
+
+    color: white;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+}
+
+.header p {
+    margin: 5px 0;
+    color: #d7e2f0;
+}
+
+/* Overall Result */
+
+.overall {
+    padding: 25px;
+
+    border-radius: 14px;
+
+    margin-bottom: 25px;
+
+    background: #ffe1e1;
+
+    border-left: 6px solid
+        #dc2626;
+}
+
+.overall h2 {
+    margin: 0 0 8px;
+
+    color:
+        #dc2626;
+}
+
+/* Summary Cards */
+
+.summary-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
+
+    text-align: center;
+}
+
+.summary-card strong {
+    display: block;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+.summary-card span {
+    color: #64748b;
+}
+
+/* Test Cards */
+
+.test-card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 16px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.08);
+}
+
+.test-card-header {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    padding-bottom: 15px;
+
+    margin-bottom: 15px;
+}
+
+.test-card-header h2 {
+    margin: 0;
+}
+
+.description {
+    color: #64748b;
+
+    margin-bottom: 25px;
+}
+
+/* Status */
+
+.status {
+
+    padding: 8px 18px;
+
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+}
+
+.status.pass {
+
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+.status.fail {
+
+    background: #fee2e2;
+
+    color: #dc2626;
+}
+
+.status.not-run {
+
+    background: #e5e7eb;
+
+    color: #64748b;
+}
+
+/* Metrics */
+
+.metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 15px;
+}
+
+.metric {
+
+    background: #f8fafc;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.metric span {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+.metric strong {
+
+    font-size: 20px;
+
+}
+
+/* Footer */
+
+.footer {
+
+    text-align: center;
+
+    margin-top: 40px;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media(max-width: 1000px) {
+
+    .summary-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .metrics {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            Othoba Website Performance Test Report
+        </h1>
+
+        <p>
+            Professional k6 Performance Testing Report
+        </p>
+
+        <p>
+            Test Suite:
+            Load | Stress | Spike | Soak
+        </p>
+
+    </div>
+
+
+    <!-- OVERALL RESULT -->
+
+    <div class="overall">
+
+        <h2>
+            Overall Result: FAILED
+        </h2>
+
+        <p>
+            0 of 4 performance tests passed successfully.
+        </p>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <strong>
+                0/4
+            </strong>
+
+            <span>
+                Tests Completed
+            </span>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <strong>
+                0
+            </strong>
+
+            <span>
+                Tests Passed
+            </span>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <strong>
+                0
+            </strong>
+
+            <span>
+                Tests Failed
+            </span>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <strong>
+                0
+            </strong>
+
+            <span>
+                Total Requests
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOUR TEST REPORTS -->
+
+    
+        <div class="test-card">
+
+            <div class="test-card-header">
+                <h2>Load Test</h2>
+
+                <span class="status not-run">
+                    NOT RUN
+                </span>
+            </div>
+
+            <p class="description">
+                Validates system performance under expected concurrent user load.
+            </p>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Total Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Failed Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Avg Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>P95 Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Requests / Second</span>
+                    <strong>0.00</strong>
+                </div>
+
+            </div>
+
+        </div>
+    
+        <div class="test-card">
+
+            <div class="test-card-header">
+                <h2>Stress Test</h2>
+
+                <span class="status not-run">
+                    NOT RUN
+                </span>
+            </div>
+
+            <p class="description">
+                Evaluates system behaviour when load is gradually increased beyond normal capacity.
+            </p>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Total Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Failed Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Avg Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>P95 Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Requests / Second</span>
+                    <strong>0.00</strong>
+                </div>
+
+            </div>
+
+        </div>
+    
+        <div class="test-card">
+
+            <div class="test-card-header">
+                <h2>Spike Test</h2>
+
+                <span class="status not-run">
+                    NOT RUN
+                </span>
+            </div>
+
+            <p class="description">
+                Validates system response to sudden and extreme increases in traffic.
+            </p>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Total Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Failed Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Avg Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>P95 Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Requests / Second</span>
+                    <strong>0.00</strong>
+                </div>
+
+            </div>
+
+        </div>
+    
+        <div class="test-card">
+
+            <div class="test-card-header">
+                <h2>Soak Test</h2>
+
+                <span class="status not-run">
+                    NOT RUN
+                </span>
+            </div>
+
+            <p class="description">
+                Evaluates system stability and performance over an extended period.
+            </p>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Total Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Failed Requests</span>
+                    <strong>0</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Avg Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>P95 Response</span>
+                    <strong>0.00 ms</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Requests / Second</span>
+                    <strong>0.00</strong>
+                </div>
+
+            </div>
+
+        </div>
+    
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Othoba Website |
+        k6 Performance Testing |
+        Generated Automatically
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+

@@ -5,12 +5,12 @@
   "private": true,
   "_comment_test_all_full": "WARNING: test:all:full includes spike_high (500 VUs) and soak (15 VUs x 15min) — these are high-load production tests. Do NOT run without explicit approval.",
   "scripts": {
-    "test:smoke": "k6 run smoke.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
-    "test:load": "k6 run load.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
-    "test:stress": "k6 run stress.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
-    "test:spike": "k6 run spike.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
-    "test:spike_high": "k6 run spike_high.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
-    "test:soak": "k6 run soak.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
+    "test:smoke": "k6 run tests/smoke.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
+    "test:load": "k6 run tests/load.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
+    "test:stress": "k6 run tests/stress.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
+    "test:spike": "k6 run tests/spike.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
+    "test:spike_high": "k6 run tests/spike_high.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
+    "test:soak": "k6 run tests/soak.spec.js --env PHONE_OR_EMAIL=01679742435 --env PASSWORD=UeBiH8phae",
     "test:all": "npm run test:smoke && npm run test:load && npm run test:stress && npm run test:spike",
     "test:all:full": "npm run test:smoke && npm run test:load && npm run test:stress && npm run test:spike && npm run test:spike_high && npm run test:soak"
   },

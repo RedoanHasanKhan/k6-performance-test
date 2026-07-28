@@ -1,5 +1,5 @@
-import { runJourney } from "./helpers/journey.js";
-import { handleSummary as generateSummary } from "./helpers/reporting.js";
+import { runJourney } from "../helpers/journey.js";
+import { handleSummary as generateSummary } from "../helpers/reporting.js";
 
 export const options = {
   stages: [
